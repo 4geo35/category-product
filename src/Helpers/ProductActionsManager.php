@@ -16,6 +16,7 @@ use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Cookie;
+use Illuminate\Support\Facades\Log;
 
 class ProductActionsManager
 {
@@ -217,6 +218,10 @@ class ProductActionsManager
     {
         Cache::forget("product-actions-getSpecificationValues:{$category->id}");
         if (! empty($category->parent_id)) {
+            if (empty($category->parent)) {
+                Log::error("Parent category model doesn't exist, by id {$category->parent_id}. Need to manually clear specification cache");
+                return;
+            }
             $this->forgetSpecificationValues($category->parent);
         }
     }
