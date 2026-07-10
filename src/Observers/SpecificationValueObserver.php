@@ -32,5 +32,9 @@ class SpecificationValueObserver
     {
         $category = $value->category;
         ProductActions::forgetSpecificationValues($category);
+        $productId = $value->product_id;
+        if (! empty($productId)) {
+            ProductActions::forgetTeaserData($productId);
+        }
     }
 }

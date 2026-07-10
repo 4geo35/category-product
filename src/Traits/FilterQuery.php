@@ -57,7 +57,7 @@ trait FilterQuery
 
     protected function applyFilters(int $perPage = null): LengthAwarePaginator
     {
-        $params = $this->request->get("f", []);
+        $params = $this->request->input("f", []);
         foreach ($params as $key => $value) {
             if (empty($value)) { continue; }
             if (!isset($this->slugValues[$key])) { continue; }
@@ -85,7 +85,8 @@ trait FilterQuery
 
     protected function addSortCondition(): void
     {
-        $sort = $this->request->get("sort-by", config("category-product.defaultSort"));
+        $sort = $this->request->input("sort-by", "");
+        if (empty($sort)) { $sort = config("category-product.defaultSort"); }
         $direction = $this->getCurrentSortDirection();
         if (Schema::hasColumn("products", $sort)) {
             $this->query->orderBy("products.{$sort}", $direction);
@@ -96,9 +97,10 @@ trait FilterQuery
 
     protected function getCurrentSortDirection(): string
     {
-        $defaultSortDirection = config("category-product.defaultSortDirection");
-        $direction = $this->request->get("sort-order", $defaultSortDirection);
-        if (!in_array($direction, ["asc", "desc"])) $direction = $defaultSortDirection;
+        $direction = $this->request->input("sort-order", "");
+        if (!in_array($direction, ["asc", "desc"])) {
+            $direction = config("category-product.defaultSortDirection");
+        }
         return $direction;
     }
 

@@ -26,6 +26,7 @@ class CategoryObserver
     {
         if ($category->wasChanged("published_at")) {
             if (! $category->published_at) { CategoryActions::cascadeShutdown($category); }
+            elseif ($category->parent) { CategoryActions::forgetChildrenIds($category->parent); }
         }
 
         if ($category->wasChanged("parent_id")) {

@@ -99,7 +99,7 @@ class CategoryActionsManager
         $key = "category-actions-getChildrenIds:{$category->id}";
         Cache::forget("{$key}-true");
         Cache::forget("{$key}-false");
-        if ($category->parent_id) $this->forgetChildrenIds($category->parent);
+        if ($category->parent) { $this->forgetChildrenIds($category->parent); }
     }
 
     public function cascadeShutdown(CategoryInterface $category): void
