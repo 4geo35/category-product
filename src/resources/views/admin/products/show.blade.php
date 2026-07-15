@@ -5,8 +5,9 @@
     <div class="space-y-indent">
         <livewire:cp-admin-product-show :product="$product" />
         @includeIf("pv::admin.product-variations.list", ["product" => $product])
-        <livewire:fa-images :model="$product" />
         <livewire:cp-admin-specification-value-list :product="$product" />
+        @includeIf("pct::admin.product-collections.list", ["product" => $product])
+        <livewire:fa-images :model="$product" />
         <livewire:ma-metas :model="$product" />
     </div>
 </x-admin-layout>

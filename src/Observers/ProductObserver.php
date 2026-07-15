@@ -7,6 +7,7 @@ use GIS\CategoryProduct\Facades\ProductActions;
 use GIS\CategoryProduct\Interfaces\ProductInterface;
 use GIS\ProductVariation\Facades\ProductVariationActions;
 use GIS\ProductVariation\Interfaces\OrderItemInterface;
+use Illuminate\Support\Facades\Log;
 
 class ProductObserver
 {
@@ -34,12 +35,16 @@ class ProductObserver
     public function deleting(ProductInterface $product): void
     {
         foreach ($product->specifications as $specification) {
-            $specification->delete();
+            try {
+                $specification->delete();
+            } catch (\Exception $e) { Log::error($e->getMessage()); }
         }
 
         if (config("product-variation")) {
             foreach ($product->variations as $variation) {
-                $variation->delete();
+                try {
+                    $variation->delete();
+                } catch (\Exception $e) { Log::error($e->getMessage()); }
             }
 
             foreach ($product->items as $item) {
@@ -47,24 +52,48 @@ class ProductObserver
                  * @var OrderItemInterface $item
                  */
                 $item->product()->dissociate();
-                $item->save();
+                try {
+                    $item->save();
+                } catch (\Exception $e) { Log::error($e->getMessage()); }
             }
         }
     }
 
     public function deleted(ProductInterface $product): void
     {
-        ProductActions::forgetTeaserData($product->id);
+        try {
+            ProductActions::forgetTeaserData($product->id);
+        } catch (\Exception $e) { Log::error($e->getMessage()); }
         $this->forgetCategoryCache($product);
+
+        if (config("product-collection")) {
+            try {
+                $product->collections()->detach();
+            } catch (\Exception $e) { Log::error($e->getMessage()); }
+            try {
+                $product->collectionIncludes()->detach();
+            } catch (\Exception $e) { Log::error($e->getMessage()); }
+        }
     }
 
     protected function forgetCategoryCache(ProductInterface $product): void
     {
         $category = $product->category;
-        ProductActions::forgetSpecificationValues($category);
-        CategoryActions::forgetProductIds($category);
+        if (!$category) {
+            Log::error("Couldn't find the category {$product->category_id}, for product {$product->title} ({$product->id})");
+            return;
+        }
+        try {
+            ProductActions::forgetSpecificationValues($category);
+        } catch (\Exception $e) { Log::error($e->getMessage()); }
+        try {
+            CategoryActions::forgetProductIds($category);
+        } catch (\Exception $e) { Log::error($e->getMessage()); }
+
         if (config("product-variation")) {
-            ProductVariationActions::forgetPricesForCategory($category);
+            try {
+                ProductVariationActions::forgetPricesForCategory($category);
+            } catch (\Exception $e) { Log::error($e->getMessage()); }
         }
     }
 }

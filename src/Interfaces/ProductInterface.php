@@ -12,6 +12,7 @@ use Illuminate\Contracts\Support\Arrayable;
 use Illuminate\Contracts\Support\CanBeEscapedWhenCastToString;
 use Illuminate\Contracts\Support\Jsonable;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use JsonSerializable;
 use Stringable;
@@ -25,4 +26,7 @@ interface ProductInterface extends Arrayable, ArrayAccess, CanBeEscapedWhenCastT
     public function variations(): HasMany;
     public function orderedVariations(): HasMany;
     public function items(): HasMany;
+    public function collections(): BelongsToMany;
+    public function orderedCollections(): BelongsToMany;
+    public function collectionIncludes(): BelongsToMany;
 }
