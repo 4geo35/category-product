@@ -22,10 +22,9 @@ class ProductActionsManager
 {
     public function setVisit(ProductInterface $product): array
     {
-        $currentListJson = Cookie::get("productVisitList", "[]");
-        $currentList = json_decode($currentListJson, true);
-        if (! in_array($product->id, $currentList)) {
-            $currentList[] = $product->id;
+        list($currentList, $ids) = $this->getCurrentVisitList();
+        if (! in_array($product->id, $ids)) {
+            $currentList[] = now()->timestamp . ":" . $product->id;
         }
         if (count($currentList) > config("category-product.storeVisitProductLimit")) {
             array_shift($currentList);
@@ -37,12 +36,11 @@ class ProductActionsManager
 
     public function getVisitCollection(ProductInterface $product): Collection
     {
-        $currentListJson = Cookie::get("productVisitList", "[]");
-        $currentList = json_decode($currentListJson, true);
+        list($currentList, $ids) = $this->getCurrentVisitList();
         $productModel = config("category-product.customProductModel") ?? Product::class;
         return $productModel::query()
             ->select("id")
-            ->whereIn("id", $currentList)
+            ->whereIn("id", $ids)
             ->whereNotNull("published_at")
             ->where("id", "!=", $product->id)
             ->inRandomOrder()
@@ -253,5 +251,18 @@ class ProductActionsManager
             $result->stringValues = implode(", ", $sortedValues);
             return $result;
         });
+    }
+
+    protected function getCurrentVisitList(): array
+    {
+        $currentListJson = Cookie::get("productVisitList", "[]");
+        $currentList = json_decode($currentListJson, true);
+        $ids = [];
+        foreach ($currentList as $item) {
+            $exploded = explode(":", $item);
+            if (count($exploded) > 1) { $ids[] = $exploded[1]; }
+            else { $ids[] = $item; }
+        }
+        return [$currentList, $ids];
     }
 }
