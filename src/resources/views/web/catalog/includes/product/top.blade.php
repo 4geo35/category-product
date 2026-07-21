@@ -55,6 +55,7 @@
                     </ul>
                 @endif
                 @includeIf("pv::web.variations.show")
+                @includeIf("pct::web.product-collections.preview-list")
             </div>
         </div>
     </div>
