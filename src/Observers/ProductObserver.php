@@ -2,6 +2,7 @@
 
 namespace GIS\CategoryProduct\Observers;
 
+use GIS\CategoryProduct\Events\ProductDeletedEvent;
 use GIS\CategoryProduct\Facades\CategoryActions;
 use GIS\CategoryProduct\Facades\ProductActions;
 use GIS\CategoryProduct\Interfaces\ProductInterface;
@@ -39,24 +40,6 @@ class ProductObserver
                 $specification->delete();
             } catch (\Exception $e) { Log::error($e->getMessage()); }
         }
-
-        if (config("product-variation")) {
-            foreach ($product->variations as $variation) {
-                try {
-                    $variation->delete();
-                } catch (\Exception $e) { Log::error($e->getMessage()); }
-            }
-
-            foreach ($product->items as $item) {
-                /**
-                 * @var OrderItemInterface $item
-                 */
-                $item->product()->dissociate();
-                try {
-                    $item->save();
-                } catch (\Exception $e) { Log::error($e->getMessage()); }
-            }
-        }
     }
 
     public function deleted(ProductInterface $product): void
@@ -74,6 +57,8 @@ class ProductObserver
                 $product->collectionIncludes()->detach();
             } catch (\Exception $e) { Log::error($e->getMessage()); }
         }
+
+        ProductDeletedEvent::dispatch($product->id);
     }
 
     protected function forgetCategoryCache(ProductInterface $product): void
