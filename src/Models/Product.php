@@ -38,8 +38,8 @@ class Product extends Model implements ProductInterface
 
     public function specifications(): HasMany
     {
-        $valueModelClass = config("category-product.customSpecificationValueModel") ?? SpecificationValue::class;
-        return $this->hasMany($valueModelClass, "product_id");
+        $modelClass = config("category-product.customSpecificationValueModel") ?? SpecificationValue::class;
+        return $this->hasMany($modelClass, "product_id");
     }
 
     public function variations(): HasMany
@@ -59,6 +59,29 @@ class Product extends Model implements ProductInterface
         } else {
             return new HasMany($this->newQuery(), $this, "", "");
         }
+    }
+
+    public function variationSpecifications(): BelongsToMany
+    {
+        if (config("product-variation")) {
+            $modelClass = config("category-product.customSpecificationModel") ?? Specification::class;
+            return $this
+                ->belongsToMany(
+                    $modelClass,
+                    "product_variation_specification",
+                    "product_id",
+                    "specification_id"
+                )
+                ->withPivot("priority")
+                ->withTimestamps();
+        } else {
+            return new BelongsToMany($this->newQuery(), $this, "", "", "", "", "");
+        }
+    }
+
+    public function orderedVariationSpecifications(): BelongsToMany
+    {
+        return $this->variationSpecifications()->orderByPivot("priority");
     }
 
     public function items(): HasMany

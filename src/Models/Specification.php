@@ -6,12 +6,12 @@ use GIS\CategoryProduct\Interfaces\SpecificationInterface;
 use GIS\TraitsHelpers\Traits\ShouldSlug;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Specification extends Model implements SpecificationInterface
 {
     use ShouldSlug;
-
     protected $fillable = [
         "title",
         "slug",
@@ -37,5 +37,23 @@ class Specification extends Model implements SpecificationInterface
         return $this->values()
             ->select("id", "value", "specification_id", "product_id")
             ->with("product:id,title,slug");
+    }
+
+    public function variationProducts(): BelongsToMany
+    {
+        if (config("product-variation")) {
+            $modelClass = config("category-product.customProductModel") ?? Product::class;
+            return $this
+                ->belongsToMany(
+                    $modelClass,
+                    "product_variation_specification",
+                    "specification_id",
+                    "product_id"
+                )
+                ->withPivot("priority")
+                ->withTimestamps();
+        } else {
+            return new BelongsToMany($this->newQuery(), $this, "", "", "", "", "");
+        }
     }
 }

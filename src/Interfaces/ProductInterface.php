@@ -25,6 +25,8 @@ interface ProductInterface extends Arrayable, ArrayAccess, CanBeEscapedWhenCastT
     public function specifications(): HasMany;
     public function variations(): HasMany;
     public function orderedVariations(): HasMany;
+    public function variationSpecifications(): BelongsToMany;
+    public function orderedVariationSpecifications(): BelongsToMany;
     public function items(): HasMany;
     public function collections(): BelongsToMany;
     public function orderedCollections(): BelongsToMany;

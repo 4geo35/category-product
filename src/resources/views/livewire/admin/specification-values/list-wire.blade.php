@@ -8,8 +8,8 @@
                 <span class="hidden lg:inline-block pl-btn-ico-text">Добавить</span>
             </button>
         </div>
-        <x-tt::notifications.error />
-        <x-tt::notifications.success />
+        <x-tt::notifications.error prefix="specification-value-" />
+        <x-tt::notifications.success prefix="specification-value-" />
     </div>
     @include("cp::admin.specification-values.includes.table")
     @include("cp::admin.specification-values.includes.table-modals")

@@ -114,7 +114,7 @@ class ListWire extends Component
                 "hash" => $this->colorValue,
             ]);
         }
-        session()->flash("success", "Значение успешно добавлено");
+        session()->flash("specification-value-success", "Значение успешно добавлено");
         $this->closeData();
     }
 
@@ -150,7 +150,7 @@ class ListWire extends Component
                 "hash" => $this->colorValue,
             ]);
         }
-        session()->flash("success", "Значение успешно обновлено");
+        session()->flash("specification-value-success", "Значение успешно обновлено");
         $this->closeData();
     }
 
@@ -176,7 +176,7 @@ class ListWire extends Component
         if (! $value) { return; }
         if (! $this->checkAuth("update")) { return; }
         $value->delete();
-        session()->flash("success", "Значение успешно удалено");
+        session()->flash("specification-value-success", "Значение успешно удалено");
         $this->closeDelete();
     }
 
@@ -187,7 +187,7 @@ class ListWire extends Component
         if (! $specification) {
             $this->closeData();
             $this->type = null;
-            session()->flash("error", "Характеристика не найдена");
+            session()->flash("specification-value-error", "Характеристика не найдена");
         } else {
             $this->type = $specification->type;
         }
@@ -204,7 +204,7 @@ class ListWire extends Component
             $this->authorize($action, $this->product);
             return true;
         } catch (AuthorizationException $e) {
-            session()->flash("error", "Неавторизованное действие");
+            session()->flash("specification-value-error", "Неавторизованное действие");
             $this->closeData();
             $this->closeDelete();
             return false;
@@ -216,7 +216,7 @@ class ListWire extends Component
         $valueModelClass = config("category-product.customSpecificationValueModel") ?? SpecificationValue::class;
         $value = $valueModelClass::find($this->valueId);
         if (! $value) {
-            session()->flash("error", "Значение не найдено");
+            session()->flash("specification-value-error", "Значение не найдено");
             $this->closeData();
             $this->closeDelete();
             return null;
