@@ -3,22 +3,6 @@
     <x-slot name="text">Будет невозможно восстановить характеристику!</x-slot>
 </x-tt::modal.confirm>
 
-<x-tt::modal.aside wire:model="displayProducts">
-    <x-slot name="title">Товары</x-slot>
-    <x-slot name="content">
-        <ul>
-            @foreach($productList as $item)
-                <li>
-                    <div class="flex justify-between">
-                        <a href="{{ $item->url }}" class="text-info hover:text-info-hover">{{ $item->title }}</a>
-                        <div>{{ $item->value }}</div>
-                    </div>
-                </li>
-            @endforeach
-        </ul>
-    </x-slot>
-</x-tt::modal.aside>
-
 <x-tt::modal.aside wire:model="displayData">
     <x-slot name="title">{{ $specificationId ? "Редактировать" : "Добавить" }} характеристику</x-slot>
     <x-slot name="content">

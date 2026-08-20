@@ -2,11 +2,9 @@
     <x-slot name="head">
         <tr>
             <x-tt::table.heading class="text-left">Заголовок</x-tt::table.heading>
-            <x-tt::table.heading class="text-left">Адресная строка</x-tt::table.heading>
             <x-tt::table.heading class="text-left">Тип</x-tt::table.heading>
             <x-tt::table.heading class="text-left">Группа</x-tt::table.heading>
             <x-tt::table.heading class="text-left">В фильтре</x-tt::table.heading>
-            <x-tt::table.heading class="text-left">Значения</x-tt::table.heading>
             <x-tt::table.heading>Действия</x-tt::table.heading>
         </tr>
     </x-slot>
@@ -14,14 +12,16 @@
         @foreach($specifications as $key => $item)
             <tr drag-item="{{ $item->id }}" drag-item-order="{{ $key }}" wire:key="{{ $item->id }}">
                 <td class="align-middle">
-                    <div class="flex items-center h-full">
+                    <div class="flex items-start h-full">
                         @if (! $hasSearch)
                             <x-tt::ico.bars drag-grab class="text-secondary mr-indent cursor-grab" />
                         @endif
-                        <span>{{ $item->title }}</span>
+                        <div class="flex flex-col">
+                            <span>{{ $item->title }}</span>
+                            <span class="text-sm text-body/60">{{ $item->slug }}</span>
+                        </div>
                     </div>
                 </td>
-                <td>{{ $item->slug }}</td>
                 <td>{{ config("category-product.specificationTypes")[$item->type] }}</td>
                 <td>
                     @if ($item->group_id)
@@ -35,24 +35,20 @@
                 </td>
                 <td>{{ $item->in_filter ? "Да" : "Нет" }}</td>
                 <td>
-                    @if ($item->products->count() > 0)
-                        <button type="button" class="text-info hover:text-info-hover cursor-pointer"
-                                wire:click="showProducts({{ $item->id }})">
-                            {{ $item->products->count() }}
-                        </button>
-                    @else
-                        {{ $item->products->count() }}
-                    @endif
-                </td>
-                <td>
                     <div class="flex justify-center">
+                        <a href="{{ route('admin.specifications.show', ['specification' => $item]) }}"
+                           class="btn btn-primary px-btn-x-ico mr-indent-xs">
+                            <x-tt::ico.eye />
+                        </a>
                         <button type="button" class="btn btn-dark px-btn-x-ico rounded-e-none"
-                                wire:loading.attr="disabled"
+                                @can("update", $item) wire:loading.attr="disabled"
+                                @else disabled @endif
                                 wire:click="showEdit({{ $item->id }})">
                             <x-tt::ico.edit />
                         </button>
                         <button type="button" class="btn btn-danger px-btn-x-ico rounded-s-none"
-                                wire:loading.attr="disabled"
+                                @can("delete", $item) wire:loading.attr="disabled"
+                                @else disabled @endif
                                 wire:click="showDelete({{ $item->id }})">
                             <x-tt::ico.trash />
                         </button>

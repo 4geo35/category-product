@@ -8,6 +8,7 @@ use GIS\CategoryProduct\Helpers\ProductFiltersActionsManager;
 use GIS\CategoryProduct\Helpers\SpecificationActionsManager;
 use GIS\CategoryProduct\Interfaces\CategoryInterface;
 use GIS\CategoryProduct\Interfaces\ProductInterface;
+use GIS\CategoryProduct\Interfaces\SpecificationInterface;
 use GIS\CategoryProduct\Livewire\Web\Catalog\CheckboxFilterWire;
 use GIS\CategoryProduct\Livewire\Web\Catalog\ColorFilterWire;
 use GIS\CategoryProduct\Livewire\Web\Catalog\SetProductViewCookie;
@@ -31,6 +32,8 @@ use GIS\CategoryProduct\Livewire\Admin\Products\ListWire as AdminProductListWire
 use GIS\CategoryProduct\Livewire\Admin\Products\ShowWire as AdminProductShowWire;
 use GIS\CategoryProduct\Livewire\Admin\SpecificationGroups\IndexWire as AdminGroupIndexWire;
 use GIS\CategoryProduct\Livewire\Admin\Specifications\IndexWire as AdminSpecificationIndexWire;
+use GIS\CategoryProduct\Livewire\Admin\Specifications\ShowWire as AdminSpecificationShowWire;
+use GIS\CategoryProduct\Livewire\Admin\Specifications\ValueListWire as AdminSpecificationProductValueListWire;
 use GIS\CategoryProduct\Livewire\Admin\SpecificationValues\ListWire as AdminSpecificationValueListWire;
 use GIS\CategoryProduct\Livewire\Web\Catalog\ProductListWire;
 use GIS\CategoryProduct\Livewire\Web\Catalog\CategoryFilterWire;
@@ -103,76 +106,88 @@ class CategoryProductServiceProvider extends ServiceProvider
 
         $productModelClass = config('category-product.customProductModel') ?? Product::class;
         $this->app->bind(ProductInterface::class, $productModelClass);
+
+        $modelClass = config("category-product.customSpecificationModel") ?? Specification::class;
+        $this->app->bind(SpecificationInterface::class, $modelClass);
     }
 
     protected function addLivewireComponents(): void
     {
+        // Category
         $component = config("category-product.customAdminCategoryListComponent");
         Livewire::component(
             "cp-admin-category-list",
             $component ?? AdminCategoryListWire::class
         );
-
         $component = config("category-product.customAdminCategoryShowComponent");
         Livewire::component(
             "cp-admin-category-show",
             $component ?? AdminCategoryShowWire::class
         );
-
+        // Product
         $component = config("category-product.customAdminProductListComponent");
         Livewire::component(
             "cp-admin-product-list",
             $component ?? AdminProductListWire::class
         );
-
         $component = config("category-product.customAdminProductShowComponent");
         Livewire::component(
             "cp-admin-product-show",
             $component ?? AdminProductShowWire::class
         );
-
+        // SpecificationGroup
         $component = config("category-product.customAdminSpecificationGroupIndexComponent");
         Livewire::component(
             "cp-admin-specification-group-index",
             $component ?? AdminGroupIndexWire::class
         );
-
+        // Specification
         $component = config("category-product.customAdminSpecificationIndexComponent");
         Livewire::component(
             "cp-admin-specification-index",
             $component ?? AdminSpecificationIndexWire::class
         );
-
+        $component = config("category-product.customAdminSpecificationShowComponent");
+        Livewire::component(
+            "cp-admin-specification-show",
+            $component ?? AdminSpecificationShowWire::class
+        );
+        $component = config("category-product.customAdminSpecificationProductValueListComponent");
+        Livewire::component(
+            "cp-admin-specification-product-value-list",
+            $component ?? AdminSpecificationProductValueListWire::class
+        );
+        // SpecificationValue
         $component = config("category-product.customAdminSpecificationValueListComponent");
         Livewire::component(
             "cp-admin-specification-value-list",
             $component ?? AdminSpecificationValueListWire::class
         );
 
+        // WEB
+        // Product
         $component = config("category-product.customWebProductListComponent");
         Livewire::component(
             "cp-product-list",
             $component ?? ProductListWire::class
         );
-
         $component = config("category-product.customWebProductCookieComponent");
         Livewire::component(
             "cp-product-view-cookie",
             $component ?? SetProductViewCookie::class
         );
-
+        // Category
         $component = config("category-product.customWebCategoryFilterComponent");
         Livewire::component(
             "cp-category-filter",
             $component ?? CategoryFilterWire::class
         );
-
+        // Filter
         $component = config("category-product.customWebCheckboxFilterComponent");
         Livewire::component(
             "cp-checkbox-filter",
             $component ?? CheckboxFilterWire::class
         );
-
         $component = config("category-product.customWebColorFilterComponent");
         Livewire::component(
             "cp-color-filter",

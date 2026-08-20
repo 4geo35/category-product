@@ -38,5 +38,6 @@ Route::middleware(["web", "auth", "app-management"])
             ->group(function () {
                 $specificationControllerClass = config("category-product.customAdminSpecificationController") ?? SpecificationController::class;
                 Route::get("/", [$specificationControllerClass, "index"])->name("index");
+                Route::get("/{specification}", [$specificationControllerClass, "show"])->name("show");
             });
     });

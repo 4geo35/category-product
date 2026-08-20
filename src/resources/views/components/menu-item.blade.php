@@ -6,7 +6,7 @@
         "admin.products.index", "admin.products.show"
     ]);
     $specificationActive = in_array(Route::currentRouteName(), [
-        "admin.specifications.index"
+        "admin.specifications.index", "admin.specifications.show"
     ]);
     $specificationGroupActive = in_array(Route::currentRouteName(), [
        "admin.specification-groups.index"

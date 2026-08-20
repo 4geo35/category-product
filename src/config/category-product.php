@@ -89,6 +89,8 @@ return [
     "customAdminSpecificationGroupIndexComponent" => null,
 
     "customAdminSpecificationIndexComponent" => null,
+    "customAdminSpecificationShowComponent" => null,
+    "customAdminSpecificationProductValueListComponent" => null,
 
     "customAdminSpecificationValueListComponent" => null,
 
