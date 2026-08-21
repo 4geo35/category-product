@@ -15,7 +15,7 @@
         <label for="colorValue" class="inline-block mb-2">
             Значение цвета<span class="text-danger">*</span>
         </label>
-        <input type="text" id="colorValue" maxlength="7"
+        <input type="text" id="colorValue" maxlength="7" placeholder="#444"
                class="form-control {{ $errors->has("colorValue") ? "border-danger" : "" }}"
                required
                @if ($disableColorHash) disabled @else wire:loading.attr="disabled" @endif

@@ -233,12 +233,18 @@ class ProductActionsManager
             $specificationInfo = $specificationsInfo[$specificationId];
             if (empty($result[$specificationId])) {
                 $result[$specificationId] = (object) [
+                    "id" => $specificationId,
                     "title" => $specificationInfo->title,
                     "priority" => $specificationInfo->priority,
                     "values" => [],
+                    "rawValues" => [],
                 ];
             }
             $result[$specificationId]->values[] = $specificationValue->value;
+            $result[$specificationId]->rawValues[] = (object) [
+                "id" => $specificationValue->id,
+                "value" => $specificationValue->value,
+            ];
         }
         $collection = collect($result);
         $sorted = $collection->sortBy(function (object $item) {
