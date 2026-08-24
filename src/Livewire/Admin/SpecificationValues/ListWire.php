@@ -175,6 +175,13 @@ class ListWire extends Component
         $value = $this->findModel();
         if (! $value) { return; }
         if (! $this->checkAuth("update")) { return; }
+
+        if ($value->variations->count()) {
+            session()->flash("specification-value-error", "Невозможно удалить значение характеристики, так как оно применяется в вариации.");
+            $this->closeDelete();
+            return;
+        }
+
         $value->delete();
         session()->flash("specification-value-success", "Значение успешно удалено");
         $this->closeDelete();
