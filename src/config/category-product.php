@@ -7,18 +7,14 @@ return [
         "color" => "Цвет",
     ],
 
-    // Web
-    "customWebCatalogController" => null,
     "useBreadcrumbs" => true,
     "useH1" => true,
     "catalogPageTitle" => "Каталог",
     "defaultGridView" => "list",
     "teaserSpecificationLimit" => 3,
     "storeVisitProductLimit" => 10,
-
-    // Filters
+    // Filter
     "checkboxShowCount" => 3,
-
     // Sort
     "defaultSort" => "title",
     "defaultSortDirection" => "asc",
@@ -50,7 +46,7 @@ return [
         ],
     ],
 
-    // Admin
+    // Models
     "customCategoryModel" => null,
     "customCategoryModelObserver" => null,
 
@@ -68,6 +64,9 @@ return [
 
     "customSpecificationColorModel" => null,
 
+    // Controllers
+    "customWebCatalogController" => null,
+
     "customAdminCategoryController" => null,
     "customAdminProductController" => null,
     "customAdminSpecificationController" => null,
@@ -79,7 +78,7 @@ return [
     "customProductFilterActionsManager" => null,
     "customSpecificationActionsManager" => null,
 
-    // Components
+    // Wire Components
     "customAdminCategoryListComponent" => null,
     "customAdminCategoryShowComponent" => null,
 
@@ -89,6 +88,8 @@ return [
     "customAdminSpecificationGroupIndexComponent" => null,
 
     "customAdminSpecificationIndexComponent" => null,
+    "customAdminSpecificationShowComponent" => null,
+    "customAdminSpecificationProductValueListComponent" => null,
 
     "customAdminSpecificationValueListComponent" => null,
 
