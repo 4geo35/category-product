@@ -27,7 +27,7 @@ class ListWire extends Component implements WireTreeInterface, WireTreePublishIn
         return view('cp::livewire.admin.categories.list-wire', compact('tree'));
     }
 
-    public function showCreate(int $parentId = null): void
+    public function showCreate(?int $parentId = null): void
     {
         $this->resetFields();
         if (! $this->checkAuth("create")) { return; }

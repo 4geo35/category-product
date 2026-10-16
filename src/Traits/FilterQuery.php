@@ -55,7 +55,7 @@ trait FilterQuery
         }
     }
 
-    protected function applyFilters(int $perPage = null): LengthAwarePaginator
+    protected function applyFilters(?int $perPage = null): LengthAwarePaginator
     {
         $params = $this->request->input("f", []);
         foreach ($params as $key => $value) {

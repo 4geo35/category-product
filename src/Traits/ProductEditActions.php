@@ -164,7 +164,7 @@ trait ProductEditActions
         $this->reset(["title", "slug", "short", "description", "productId"]);
     }
 
-    protected function checkAuth(string $action, ProductInterface $product = null): bool
+    protected function checkAuth(string $action, ?ProductInterface $product = null): bool
     {
         try {
             $productModelClass = config("category-product.customProductModel") ?? Product::class;

@@ -171,7 +171,7 @@ class IndexWire extends Component
         return $group;
     }
 
-    protected function checkAuth(string $action, SpecificationGroupInterface $group = null): bool
+    protected function checkAuth(string $action, ?SpecificationGroupInterface $group = null): bool
     {
         try {
             $groupModelClass = config("category-product.customSpecificationGroupModel") ?? SpecificationGroup::class;
