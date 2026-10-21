@@ -22,7 +22,7 @@ trait ProductEditActions
 
     public function rules(): array
     {
-        $uniqueCondition = "unique:services,slug";
+        $uniqueCondition = "unique:products,slug";
         if ($this->productId != null) { $uniqueCondition .= "," . $this->productId; }
         return [
             "title" => ["required", "string", "max:150"],
