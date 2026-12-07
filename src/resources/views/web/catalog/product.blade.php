@@ -4,7 +4,7 @@
     @include("cp::web.catalog.includes.product.h1")
 
     @include("cp::web.catalog.includes.product.top")
-    @include("cp::web.catalog.includes.product.tabs")
+    @include("cp::web.catalog.includes.product.info")
 
     @include("cp::web.catalog.includes.product.visit-list")
 

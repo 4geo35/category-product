@@ -10,6 +10,6 @@ class ProductShow implements ModifierInterface
 {
     public function apply(ImageInterface $image): ImageInterface
     {
-        return $image->cover(576, 576);
+        return $image->cover(464, 464);
     }
 }

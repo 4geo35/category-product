@@ -2,8 +2,11 @@
     $noGroup = $specificationData["noGroup"];
     $groups = $specificationData["groups"]
 @endphp
-<x-tt::tabs.content name="specifications">
-    <x-slot name="title">Характеристики</x-slot>
+<div class="space-y-indent"
+     x-data
+     x-ref="specificationCoverBlock"
+     x-on:move-to-specification.window="$refs.specificationCoverBlock.scrollIntoView({ behavior: 'smooth' })">
+    <x-tt::h3>Характеристики</x-tt::h3>
 
     <div class="flex flex-col gap-y-indent">
         @if (! empty($noGroup))
@@ -24,4 +27,4 @@
             @endforeach
         @endif
     </div>
-</x-tt::tabs.content>
+</div>
