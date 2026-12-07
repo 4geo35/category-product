@@ -80,9 +80,7 @@
             </div>
         </div>
 
-        <div class="col w-1/4">
-            @includeIf("pv::web.variations.show")
-        </div>
+        @includeIf("pv::web.variations.product-show-actions")
     </div>
 
     @if (false)
