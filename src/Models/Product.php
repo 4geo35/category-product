@@ -81,7 +81,11 @@ class Product extends Model implements ProductInterface
 
     public function orderedVariationSpecifications(): BelongsToMany
     {
-        return $this->variationSpecifications()->orderByPivot("priority");
+        if (config("product-variation")) {
+            return $this->variationSpecifications()->orderByPivot("priority");
+        } else {
+            return new BelongsToMany($this->newQuery(), $this, "", "", "", "", "");
+        }
     }
 
     public function items(): HasMany
