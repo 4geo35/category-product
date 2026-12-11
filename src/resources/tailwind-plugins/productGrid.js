@@ -46,8 +46,21 @@ module.exports = plugin.withOptions(function (options = {}) {
 
                 "& .product-teaser": {
                     flexDirection: "column",
+
+                    "& > .flex-auto": {
+                        flex: "1 1 auto",
+                        minWidth: 0,
+                    },
+
                     [bpxl]: {
-                        flexDirection: "row"
+                        flexDirection: "row",
+
+                        "& > .flex-auto": {
+                            flex: "0 1 auto",   // не растёт, только сжимается
+                            minWidth: 0,        // разрешаем сжиматься ниже min-content
+                            maxWidth: "100%",
+                            overflowWrap: "break-word",
+                        },
                     }
                 },
 
