@@ -154,7 +154,7 @@ trait SpecificationEditActionsTrait
 
     protected function findModel(): ?SpecificationInterface
     {
-        if (isset($this->specificationId)) { return $this->specification; }
+        if (isset($this->specification)) { return $this->specification; }
         $specificationModelClass = config("category-product.customSpecificationModel") ?? Specification::class;
         $specification = $specificationModelClass::find($this->specificationId);
         if (! $specification) {
