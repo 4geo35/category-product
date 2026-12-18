@@ -33,6 +33,7 @@ class ListWire extends Component
             "specificationId" => ["required", "numeric", "exists:specifications,id"],
         ];
         if ($this->type == "color") {
+            // TODO: добавить валидацию на уникальность цвета
             $data["colorValue"] = ["required", "string", "max:7"];
         }
         return $data;

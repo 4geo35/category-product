@@ -6,7 +6,7 @@
            class="form-control {{ $errors->has("value") ? "border-danger" : "" }}"
            required
            wire:loading.attr="disabled"
-           wire:model.blur="value">
+           wire:model.live.blur="value">
     <x-tt::form.error name="value"/>
 </div>
 
@@ -19,7 +19,7 @@
                class="form-control {{ $errors->has("colorValue") ? "border-danger" : "" }}"
                required
                @if ($disableColorHash) disabled @else wire:loading.attr="disabled" @endif
-               wire:model.blur="colorValue">
+               wire:model.live.blur="colorValue">
         <x-tt::form.error name="colorValue"/>
         <div class="w-full h-3 rounded-base mt-1" style="background-color: {{ $colorValue }}"></div>
     </div>
