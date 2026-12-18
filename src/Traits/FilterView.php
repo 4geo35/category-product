@@ -2,6 +2,7 @@
 
 namespace GIS\CategoryProduct\Traits;
 
+use GIS\CategoryProduct\Facades\FilterUrlActions;
 use GIS\CategoryProduct\Interfaces\CategoryInterface;
 use GIS\ProductVariation\Facades\ProductVariationActions;
 use Illuminate\Support\Arr;
@@ -56,10 +57,15 @@ trait FilterView
             $renderValues = [];
             $i = 0;
             foreach ($filter->values as $id => $value) {
+                if (empty($value)) continue;
+                $slug = FilterUrlActions::makeValueSlug((string)$value);
+                if (empty($slug)) continue;
+
                 $i++;
                 $renderValues[] = [
                     "id" => $id,
-                    "value" => $value,
+                    "value" => (string) $value,
+                    "slug" => $slug,
                     "checked" => false,
                     "inputName" => "check-{$filter->slug}[]",
                     "inputId" => "{$id}-{$filter->slug}-{$i}",
@@ -76,11 +82,16 @@ trait FilterView
             $renderValues = [];
             $i = 0;
             foreach ($filter->values as $id => $value) {
-                $i++;
                 $exploded = explode("|", $value);
+                if (count($exploded) !== 2) continue;
+                $slug = FilterUrlActions::makeValueSlug($exploded[0]);
+                if (empty($slug)) continue;
+
+                $i++;
                 $renderValues[] = [
                     "id" => $id,
                     "value" => $exploded[0],
+                    "slug" => $slug,
                     "color" => $exploded[1],
                     "checked" => false,
                     "inputName" => "color-{$filter->slug}[]",

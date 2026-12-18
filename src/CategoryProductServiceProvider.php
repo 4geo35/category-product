@@ -3,6 +3,7 @@
 namespace GIS\CategoryProduct;
 
 use GIS\CategoryProduct\Helpers\CategoryActionsManager;
+use GIS\CategoryProduct\Helpers\FilterUrlActionsManager;
 use GIS\CategoryProduct\Helpers\ProductActionsManager;
 use GIS\CategoryProduct\Helpers\ProductFiltersActionsManager;
 use GIS\CategoryProduct\Helpers\SpecificationActionsManager;
@@ -79,23 +80,28 @@ class CategoryProductServiceProvider extends ServiceProvider
     protected function initFacades(): void
     {
         $this->app->singleton("category-actions", function () {
-            $categoryActionsManagerClass = config("category-product.customCategoryActionsManager") ?? CategoryActionsManager::class;
-            return new $categoryActionsManagerClass;
+            $managerClass = config("category-product.customCategoryActionsManager") ?? CategoryActionsManager::class;
+            return new $managerClass;
         });
 
         $this->app->singleton("product-actions", function () {
-            $productActionsManagerClass = config("category-product.customProductActionsManager") ?? ProductActionsManager::class;
-            return new $productActionsManagerClass;
+            $managerClass = config("category-product.customProductActionsManager") ?? ProductActionsManager::class;
+            return new $managerClass;
         });
 
         $this->app->singleton("product-filter-actions", function () {
-            $filterActionsManagerClass = config("category-product.customProductFilterActionsManager") ?? ProductFiltersActionsManager::class;
-            return new $filterActionsManagerClass;
+            $managerClass = config("category-product.customProductFilterActionsManager") ?? ProductFiltersActionsManager::class;
+            return new $managerClass;
         });
 
         $this->app->singleton("specification-actions", function () {
-            $specificationActionsManagerClass = config("category-product.customSpecificationActionsManager") ?? SpecificationActionsManager::class;
-            return new $specificationActionsManagerClass;
+            $managerClass = config("category-product.customSpecificationActionsManager") ?? SpecificationActionsManager::class;
+            return new $managerClass;
+        });
+
+        $this->app->singleton("filter-url-actions", function () {
+            $managerClass = config("category-product.customFilterUrlActionsManager") ?? FilterUrlActionsManager::class;
+            return new $managerClass;
         });
     }
 

@@ -77,6 +77,7 @@ return [
     "customProductActionsManager" => null,
     "customProductFilterActionsManager" => null,
     "customSpecificationActionsManager" => null,
+    "customFilterUrlActionsManager" => null,
 
     // Wire Components
     "customAdminCategoryListComponent" => null,
