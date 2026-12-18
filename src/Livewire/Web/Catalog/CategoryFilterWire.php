@@ -32,7 +32,22 @@ class CategoryFilterWire extends Component
 
     public function applyFilters(): void
     {
-        $query = Arr::query($this->filterItems);
+        $params = $this->filterItems;
+
+        // Полный диапазон = фильтра нет, не пишем его в URL
+        foreach ($this->filters as $item) {
+            if ($item->type !== "range") { continue; }
+            $value = $params[$item->slug] ?? null;
+            if (
+                is_array($value) &&
+                (int) $value["from"] === (int) $item->min &&
+                (int) $value["to"] === (int) $item->max
+            ) {
+                unset($params[$item->slug]);
+            }
+        }
+
+        $query = Arr::query($params);
         $this->dispatch("change-filter-query", newQuery: $query, isModal: $this->isModal);
     }
 
@@ -50,16 +65,26 @@ class CategoryFilterWire extends Component
         $this->setFilterItems($newQuery);
     }
 
-    protected function setFilterItems(string $newQuery = ""): void
+    #[On("sync-filter-url")]
+    public function syncFromUrl(string $query): void
     {
-        if ($newQuery) {
+        $result = [];
+        parse_str($query, $result);
+
+        $this->setFilterItems($result["f"] ?? []);
+    }
+
+    protected function setFilterItems(array|string $newQuery = ""): void
+    {
+        if (is_array($newQuery)) {
+            $result = $newQuery;
+        } elseif ($newQuery) {
             $result = [];
             parse_str($newQuery, $result);
         } else {
             // Пробуем брать из запроса напрямую
             $queryArray = request()->query();
-            if (! empty($queryArray["f"])) { $result = $queryArray["f"]; }
-            else { $result = []; }
+            $result = $queryArray["f"] ?? [];
         }
 
         foreach ($this->filters as $item) {

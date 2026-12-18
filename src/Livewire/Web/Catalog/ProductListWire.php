@@ -50,11 +50,6 @@ class ProductListWire extends Component
         $this->sortBy = $sort;
         $this->sortDirection = $direction;
         $this->resetPage();
-//        request()->request->add([
-//            "f" => $this->filters,
-//            "sort-by" => $this->sortBy,
-//            "sort-order" => $this->sortDirection,
-//        ]);
         $this->addParamsToRequest();
     }
 
@@ -67,7 +62,20 @@ class ProductListWire extends Component
         $this->filters = $result;
 
         $this->resetPage();
-//        request()->request->add(["f" => $this->filters]);
+        $this->addParamsToRequest();
+    }
+
+    #[On("sync-filter-url")]
+    public function syncFromUrl(string $query): void
+    {
+        $result = [];
+        parse_str($query, $result);
+
+        $this->filters = $result["f"] ?? [];
+        $this->sortBy = $result["sort-by"] ?? "";
+        $this->sortDirection = $result["sort-order"] ?? "";
+
+        $this->resetPage();
         $this->addParamsToRequest();
     }
 

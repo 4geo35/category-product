@@ -4,6 +4,11 @@
             document.addEventListener("DOMContentLoaded", function () {
                 setTimeout(initRanges, 100)
             })
+            // Синхронизация фильтров при кнопках назад-вперёд
+            window.addEventListener("popstate", function () {
+                let query = window.location.search.replace(/^\?/, "")
+                window.Livewire.dispatch("sync-filter-url", { query: query })
+            })
             // Нужно обновить слайдер при сбросе фильтров
             Livewire.on("filter-ready-for-render", function () {
                 setTimeout(applyInputs, 100)
