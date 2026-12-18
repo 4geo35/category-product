@@ -17,7 +17,7 @@
         <div class="form-check" :key="$item['id']">
             <input type="checkbox" wire:model.live="values"
                    class="form-check-input" id="{{ $item['inputId'] }}{{ $isModal ? '-modal' : '' }}"
-                   value="{{ $item['value'] }}">
+                   value="{{ $item['slug'] }}">
             <label for="{{ $item['inputId'] }}{{ $isModal ? '-modal' : '' }}" class="form-check-label">
                 <x-cp::specification.color :color="$item['color']" :title="$item['value']" />
             </label>

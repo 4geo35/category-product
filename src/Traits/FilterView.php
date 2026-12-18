@@ -84,6 +84,7 @@ trait FilterView
             foreach ($filter->values as $id => $value) {
                 $exploded = explode("|", $value);
                 if (count($exploded) !== 2) continue;
+                if (empty($exploded[0])) continue;
                 $slug = FilterUrlActions::makeValueSlug($exploded[0]);
                 if (empty($slug)) continue;
 
