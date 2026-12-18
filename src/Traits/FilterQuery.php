@@ -61,6 +61,9 @@ trait FilterQuery
         foreach ($params as $key => $value) {
             if (empty($value)) { continue; }
             if (!isset($this->slugValues[$key])) { continue; }
+            if (is_string($value) && $this->slugValues[$key]["type"] !== "range") {
+                $value = explode("-", $value);
+            }
             if ($this->addCheckboxToQuery($key, $value)) { continue; }
             if ($this->addColorToQuery($key, $value)) { continue; }
             if ($this->addRangeToQuery($key, $value, $params)) continue;

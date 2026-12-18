@@ -65,6 +65,9 @@ class CategoryFilterWire extends Component
         foreach ($this->filters as $item) {
             if (! empty($result[$item->slug])) {
                 $value = $result[$item->slug];
+                if (is_string($value) && $item->type !== "range") {
+                    $value = explode("-", $value);
+                }
             } else {
                 $value = match ($item->type) {
                     "checkbox", "color" => [],
