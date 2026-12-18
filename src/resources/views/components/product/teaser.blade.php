@@ -18,7 +18,7 @@
 
         @includeIf("pf::web.favorite.switcher")
     </div>
-    <div class="flex-auto flex flex-col justify-between p-indent-half lg:p-indent relative">
+    <div class="product-teaser-content flex-auto min-w-0 xl:flex-1 flex flex-col justify-between p-indent-half lg:p-indent relative">
         <a href="{{ $url }}" class="text-h4-mobile sm:text-h4 font-semibold hover:text-primary-hover">
             {{ $product->title }}
         </a>

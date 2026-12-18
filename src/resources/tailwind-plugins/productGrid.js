@@ -47,26 +47,23 @@ module.exports = plugin.withOptions(function (options = {}) {
                 "& .product-teaser": {
                     flexDirection: "column",
 
-                    "& > .flex-auto": {
-                        flex: "1 1 auto",
+                    "& > .product-teaser-content": {
                         minWidth: 0,
                         overflowWrap: "break-word",
                     },
 
                     [bpxl]: {
                         flexDirection: "row",
-
-                        "& > .flex-auto": {
-                            flex: "1 1 auto",
-                            minWidth: 0,
-                            maxWidth: "100%",
-                            overflowWrap: "break-word",
-                        },
                     }
                 },
 
                 "&.card-style .product-teaser": {
-                    flexDirection: "column"
+                    flexDirection: "column",
+
+                    "& > .product-teaser-content": {
+                        minWidth: 0,
+                        overflowWrap: "break-word",
+                    }
                 },
 
                 "& .product-short": {
