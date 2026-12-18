@@ -3,6 +3,8 @@
 namespace GIS\CategoryProduct\Traits;
 
 use GIS\CategoryProduct\Facades\CategoryActions;
+use GIS\CategoryProduct\Facades\FilterUrlActions;
+use GIS\CategoryProduct\Facades\ProductActions;
 use GIS\CategoryProduct\Facades\SpecificationActions;
 use GIS\CategoryProduct\Models\Product;
 use GIS\ProductVariation\Facades\ProductVariationActions;
@@ -41,10 +43,12 @@ trait FilterQuery
     protected function fillSlugValues(): void
     {
         $specInfo = SpecificationActions::getSpecificationInfo(true);
+        $specValues = ProductActions::getSpecificationValues($this->category);
         foreach ($specInfo as $item) {
             $this->slugValues[$item->slug] = [
                 "id" => $item->id,
                 "type" => $item->type,
+                "values" => $specValues[$item->id] ?? [],
             ];
         }
         if (config("product-variation")) {
@@ -61,11 +65,7 @@ trait FilterQuery
         foreach ($params as $key => $value) {
             if (empty($value)) { continue; }
             if (!isset($this->slugValues[$key])) { continue; }
-            if (is_string($value) && $this->slugValues[$key]["type"] !== "range") {
-                $value = explode("-", $value);
-            }
-            if ($this->addCheckboxToQuery($key, $value)) { continue; }
-            if ($this->addColorToQuery($key, $value)) { continue; }
+            if ($this->addValuesToQuery($key, $value)) { continue; }
             if ($this->addRangeToQuery($key, $value, $params)) continue;
         }
 
@@ -107,36 +107,21 @@ trait FilterQuery
         return $direction;
     }
 
-    protected function addCheckboxToQuery($key, $value): bool
+    protected function addValuesToQuery($key, $value): bool
     {
-        if ($this->slugValues[$key]["type"] !== "checkbox") { return false; }
+        if (! in_array($this->slugValues[$key]["type"], ["checkbox", "color"])) { return false; }
+
+        $expanded = $this->expandSlugs($key, (array) $value);
+        if (empty($expanded)) { return true; }
 
         $checkboxes = DB::table("specification_values")
             ->select("product_id")
             ->whereIn("category_id", $this->categoryIds)
             ->where("specification_id", $this->slugValues[$key]["id"])
-            ->whereIn("value", $value)
+            ->whereIn("value", $expanded)
             ->groupBy("product_id");
 
         $this->query->joinSub($checkboxes, $key, function (JoinClause $join) use ($key) {
-            $join->on("products.id", "=", "{$key}.product_id");
-        });
-
-        return true;
-    }
-
-    protected function addColorToQuery($key, $value): bool
-    {
-        if ($this->slugValues[$key]["type"] !== "color") { return false; }
-
-        $colors = DB::table("specification_values")
-            ->select("product_id")
-            ->whereIn("category_id", $this->categoryIds)
-            ->where("specification_id", $this->slugValues[$key]["id"])
-            ->whereIn("value", $value)
-            ->groupBy("product_id");
-
-        $this->query->joinSub($colors, $key, function (JoinClause $join) use ($key) {
             $join->on("products.id", "=", "{$key}.product_id");
         });
 
@@ -176,5 +161,22 @@ trait FilterQuery
         }
 
         return true;
+    }
+
+    protected function expandSlugs(string $key, array $slugs): array
+    {
+        $result = [];
+        $isColor = $this->slugValues[$key]["type"] === "color";
+
+        foreach ($this->slugValues[$key]["values"] ?? [] as $raw) {
+            $raw = (string) $raw;
+            $source = $isColor ? (explode("|", $raw)[0] ?? "") : $raw;
+            $slug = FilterUrlActions::makeValueSlug($source);
+            if (in_array($slug, $slugs, true)) {
+                $result[] = $isColor ? $source : $raw;
+            }
+        }
+
+        return array_values(array_unique($result));
     }
 }
