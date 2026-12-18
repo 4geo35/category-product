@@ -111,15 +111,22 @@ trait FilterQuery
     {
         if (! in_array($this->slugValues[$key]["type"], ["checkbox", "color"])) { return false; }
 
-        $expanded = $this->expandSlugs($key, (array) $value);
-        if (empty($expanded)) { return true; }
+        // Нормализация: строка из нового URL, массив из старых ссылок
+        $value = is_array($value) ? implode("-", $value) : (string) $value;
+        $expanded = $this->expandSlugs($key, $value);
 
         $checkboxes = DB::table("specification_values")
             ->select("product_id")
             ->whereIn("category_id", $this->categoryIds)
-            ->where("specification_id", $this->slugValues[$key]["id"])
-            ->whereIn("value", $expanded)
-            ->groupBy("product_id");
+            ->where("specification_id", $this->slugValues[$key]["id"]);
+
+        if (empty($expanded)) {
+            // Слаг не распознан: фильтр применяем, но он не находит ничего
+            $checkboxes->whereRaw("1 = 0");
+        } else {
+            $checkboxes->whereIn("value", $expanded);
+        }
+        $checkboxes->groupBy("product_id");
 
         $this->query->joinSub($checkboxes, $key, function (JoinClause $join) use ($key) {
             $join->on("products.id", "=", "{$key}.product_id");
@@ -163,7 +170,7 @@ trait FilterQuery
         return true;
     }
 
-    protected function expandSlugs(string $key, array $slugs): array
+    protected function expandSlugs(string $key, string $joined): array
     {
         $result = [];
         $isColor = $this->slugValues[$key]["type"] === "color";
@@ -172,11 +179,19 @@ trait FilterQuery
             $raw = (string) $raw;
             $source = $isColor ? (explode("|", $raw)[0] ?? "") : $raw;
             $slug = FilterUrlActions::makeValueSlug($source);
-            if (in_array($slug, $slugs, true)) {
+            if ($slug !== "" && $this->slugInString($joined, $slug)) {
                 $result[] = $isColor ? $source : $raw;
             }
         }
 
         return array_values(array_unique($result));
+    }
+
+    protected function slugInString(string $haystack, string $needle): bool
+    {
+        if ($haystack === $needle) { return true; }
+        return str_starts_with($haystack, $needle . "-")
+            || str_ends_with($haystack, "-" . $needle)
+            || str_contains($haystack, "-" . $needle . "-");
     }
 }

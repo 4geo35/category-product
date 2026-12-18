@@ -32,18 +32,24 @@ class CategoryFilterWire extends Component
 
     public function applyFilters(): void
     {
-        $params = $this->filterItems;
+        $params = [];
 
-        // Полный диапазон = фильтра нет, не пишем его в URL
-        foreach ($this->filters as $item) {
-            if ($item->type !== "range") { continue; }
-            $value = $params[$item->slug] ?? null;
-            if (
-                is_array($value) &&
-                (int) $value["from"] === (int) $item->min &&
-                (int) $value["to"] === (int) $item->max
-            ) {
-                unset($params[$item->slug]);
+        foreach ($this->filterItems as $key => $value) {
+            if (empty($value)) { continue; }
+
+            if (is_array($value) && isset($value["from"])) {
+                // Цена и другие range: полный диапазон в URL не пишем
+                $item = collect($this->filters)->firstWhere("slug", $key);
+                if (
+                    $item &&
+                    (int) $value["from"] === (int) $item->min &&
+                    (int) $value["to"] === (int) $item->max
+                ) { continue; }
+
+                $params[$key] = $value;
+            } else {
+                // Чекбоксы и цвета: массив слагов -> строка через тире
+                $params[$key] = implode("-", (array) $value);
             }
         }
 
@@ -82,28 +88,32 @@ class CategoryFilterWire extends Component
             $result = [];
             parse_str($newQuery, $result);
         } else {
-            // Пробуем брать из запроса напрямую
             $queryArray = request()->query();
             $result = $queryArray["f"] ?? [];
         }
 
         foreach ($this->filters as $item) {
-            if (! empty($result[$item->slug])) {
-                $value = $result[$item->slug];
-                if (is_string($value) && $item->type !== "range") {
-                    $value = explode("-", $value);
-                }
-            } else {
-                $value = match ($item->type) {
+            $raw = $result[$item->slug] ?? null;
+
+            if ($raw === null) {
+                $this->filterItems[$item->slug] = match ($item->type) {
                     "checkbox", "color" => [],
-                    "range" => [
-                        "from" => (int) $item->min,
-                        "to" => (int) $item->max,
-                    ],
+                    "range" => ["from" => (int) $item->min, "to" => (int) $item->max],
                     default => null,
                 };
+                continue;
             }
-            $this->filterItems[$item->slug] = $value;
+
+            if (is_array($raw)) {
+                // Массив (range или старые ссылки с [0]/[1])
+                $this->filterItems[$item->slug] = $raw;
+            } elseif ($item->type === "range") {
+                // Range не должен приходить строкой, но подстрахуемся дефолтом
+                $this->filterItems[$item->slug] = ["from" => (int) $item->min, "to" => (int) $item->max];
+            } else {
+                // Строка "am5-am4" -> массив слагов
+                $this->filterItems[$item->slug] = explode("-", $raw);
+            }
         }
     }
 }
