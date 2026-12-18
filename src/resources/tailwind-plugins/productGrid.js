@@ -50,14 +50,15 @@ module.exports = plugin.withOptions(function (options = {}) {
                     "& > .flex-auto": {
                         flex: "1 1 auto",
                         minWidth: 0,
+                        overflowWrap: "break-word",
                     },
 
                     [bpxl]: {
                         flexDirection: "row",
 
                         "& > .flex-auto": {
-                            flex: "0 1 auto",   // не растёт, только сжимается
-                            minWidth: 0,        // разрешаем сжиматься ниже min-content
+                            flex: "1 1 auto",
+                            minWidth: 0,
                             maxWidth: "100%",
                             overflowWrap: "break-word",
                         },
