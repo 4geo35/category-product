@@ -76,9 +76,9 @@ class ListWire extends Component
         $this->validate();
 
         $product = $this->category->products()->create([
-            "title" => $this->title,
-            "slug" => $this->slug,
-            "short" => $this->short,
+            "title" => trim($this->title),
+            "slug" => trim($this->slug),
+            "short" => trim($this->short),
             "description" => $this->description,
         ]);
         $this->closeData();

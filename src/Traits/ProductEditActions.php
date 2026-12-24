@@ -71,9 +71,9 @@ trait ProductEditActions
         $slugHasChanged = $this->slug !== $product->slug;
 
         $product->update([
-            "title" => $this->title,
-            "slug" => $this->slug,
-            "short" => $this->short,
+            "title" => trim($this->title),
+            "slug" => trim($this->slug),
+            "short" => trim($this->short),
             "description" => $this->description,
         ]);
         session()->flash("product-success", "Товар успешно обновлен");

@@ -104,7 +104,7 @@ class ListWire extends Component
         if (! $this->checkAuth("update")) { return; }
         $this->validate();
         $value = $this->product->specifications()->create([
-            "value" => $this->value,
+            "value" => trim($this->value),
             "specification_id" => $this->specificationId,
         ]);
         /**
@@ -112,7 +112,7 @@ class ListWire extends Component
          */
         if ($this->type === "color") {
             $value->color()->create([
-                "hash" => $this->colorValue,
+                "hash" => trim($this->colorValue),
             ]);
         }
         session()->flash("specification-value-success", "Значение успешно добавлено");
@@ -144,11 +144,11 @@ class ListWire extends Component
         if (! $this->checkAuth("update")) { return; }
         $this->validate();
         $value->update([
-            "value" => $this->value,
+            "value" => trim($this->value),
         ]);
         if ($this->type === "color") {
             $value->color()->update([
-                "hash" => $this->colorValue,
+                "hash" => trim($this->colorValue),
             ]);
         }
         session()->flash("specification-value-success", "Значение успешно обновлено");

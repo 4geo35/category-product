@@ -56,8 +56,8 @@ class IndexWire extends Component
 
         $specificationModelClass = config("category-product.customSpecificationModel") ?? Specification::class;
         $specificationModelClass::create([
-            "title" => $this->title,
-            "slug" => $this->slug,
+            "title" => trim($this->title),
+            "slug" => trim($this->slug),
             "type" => $this->type,
             "group_id" => $this->groupId <= 0 ? null : $this->groupId,
             "in_filter" => $this->inFilter ? now() : null,

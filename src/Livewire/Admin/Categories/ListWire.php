@@ -45,9 +45,9 @@ class ListWire extends Component implements WireTreeInterface, WireTreePublishIn
         }
         $this->validate();
         $data = [
-            "title" => $this->title,
-            "slug" => $this->slug,
-            "short" => $this->short,
+            "title" => trim($this->title),
+            "slug" => trim($this->slug),
+            "short" => trim($this->short),
             "description" => $this->description,
         ];
         if ($this->parentId) {

@@ -79,9 +79,9 @@ trait CategoryEditActions
         $slugHasChanged = $this->slug !== $category->slug;
 
         $category->update([
-            "title" => $this->title,
-            "slug" => $this->slug,
-            "short" => $this->short,
+            "title" => trim($this->title),
+            "slug" => trim($this->slug),
+            "short" => trim($this->short),
             "description" => $this->description,
         ]);
         $category->livewireImage($this->cover);

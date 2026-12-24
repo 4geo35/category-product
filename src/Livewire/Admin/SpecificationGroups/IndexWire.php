@@ -81,7 +81,7 @@ class IndexWire extends Component
 
         $groupModelClass = config("category-product.customSpecificationGroupModel") ?? SpecificationGroup::class;
         $groupModelClass::create([
-            "title" => $this->title,
+            "title" => trim($this->title),
         ]);
         session()->flash("success", "Группа успешно добавлена");
         $this->closeData();
@@ -107,7 +107,7 @@ class IndexWire extends Component
         if (! $this->checkAuth("update", $group)) { return; }
         $this->validate();
         $group->update([
-            "title" => $this->title,
+            "title" => trim($this->title),
         ]);
         session()->flash("success", "Группа успешно обновлена");
         $this->closeData();
