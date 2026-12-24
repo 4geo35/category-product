@@ -16,7 +16,7 @@ class SpecificationActionsManager
             $specificationModelClass = config("category-product.customSpecificationModel") ?? Specification::class;
             return $specificationModelClass::query()
                 ->with("group:id,title")
-                ->select("id", "title", "group_id", "type", "in_filter", "priority", "slug")
+                ->select("id", "title", "group_id", "type", "in_filter", "priority", "slug", "numeric_sort")
                 ->orderBy("title")
                 ->get();
         });
@@ -37,6 +37,7 @@ class SpecificationActionsManager
                 "title" => $item->title,
                 "slug" => $item->slug,
                 "filter" => $item->in_filter,
+                "numeric_sort" => $item->numeric_sort,
                 "type" => $item->type,
                 "group_id" => $item->group_id,
                 "priority" => $item->priority,

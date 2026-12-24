@@ -13,17 +13,26 @@ trait FilterView
     {
         // Записать значения.
         foreach ($specInfo as &$spec) {
+            debugbar()->info($spec);
             if (! isset($spec->values)) { $spec->values = []; }
 
             $specId = $spec->id;
             if (empty($specValues[$specId])) { continue; }
 
-            // Сортируем по строке с trim, но оставляем оригинальные значения
+            // Ключ сортировки считаем один раз на значение
+            $numericSort = ! empty($spec->numeric_sort);
+
             $sorted = collect($specValues[$specId])
-                ->sort(function ($a, $b) {
-                    return trim($a) <=> trim($b);
+                ->map(function ($v) use ($numericSort) {
+                    return [
+                        "v" => $v,
+                        "k" => $numericSort
+                            ? (float) str_replace(",", ".", preg_replace("/[^0-9,.]/u", "", trim($v)))
+                            : trim($v),
+                    ];
                 })
-                ->values() // переиндексировать, чтобы ключи были 0,1,2...
+                ->sort(fn ($a, $b) => $a["k"] <=> $b["k"])
+                ->pluck("v") // переиндексировать, чтобы ключи были 0,1,2...
                 ->all();
 
             $spec->values = $sorted;

@@ -5,6 +5,7 @@
             <x-tt::table.heading class="text-left">Тип</x-tt::table.heading>
             <x-tt::table.heading class="text-left">Группа</x-tt::table.heading>
             <x-tt::table.heading class="text-left">В фильтре</x-tt::table.heading>
+            <x-tt::table.heading class="text-left">Число</x-tt::table.heading>
             <x-tt::table.heading>Действия</x-tt::table.heading>
         </tr>
     </x-slot>
@@ -34,6 +35,7 @@
                     @endif
                 </td>
                 <td>{{ $item->in_filter ? "Да" : "Нет" }}</td>
+                <td>{{ $item->numeric_sort ? "Да" : "Нет" }}</td>
                 <td>
                     <div class="flex justify-center">
                         <a href="{{ route('admin.specifications.show', ['specification' => $item]) }}"

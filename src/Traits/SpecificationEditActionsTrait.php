@@ -21,6 +21,7 @@ trait SpecificationEditActionsTrait
     public string|null $groupId = null;
     public string $type = "checkbox";
     public bool $inFilter = false;
+    public bool $numericSort = false;
 
     public function rules(): array
     {
@@ -73,7 +74,8 @@ trait SpecificationEditActionsTrait
         $this->slug = (string) $specification->slug;
         $this->type = (string) $specification->type;
         $this->groupId = $specification->group_id ?? 0;
-        $this->inFilter = (bool)$specification->in_filter;
+        $this->inFilter = (bool) $specification->in_filter;
+        $this->numericSort = (bool) $specification->numeric_sort;
     }
 
     public function update(): void
@@ -90,6 +92,7 @@ trait SpecificationEditActionsTrait
             "slug" => trim($this->slug),
             "group_id" => $this->groupId <= 0 ? null : $this->groupId,
             "in_filter" => $this->inFilter ? now() : null,
+            "numeric_sort" => $this->numericSort ? now() : null,
         ]);
 
         session()->flash("specification-success", "Характеристика успешно обновлена");
@@ -168,7 +171,7 @@ trait SpecificationEditActionsTrait
 
     protected function resetFields(): void
     {
-        $this->reset(["title", "specificationId", "groupList", "groupId", "type", "inFilter", "slug"]);
+        $this->reset(["title", "specificationId", "groupList", "groupId", "type", "inFilter", "slug", "numericSort"]);
     }
 
     protected function setGroupList(): void

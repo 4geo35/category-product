@@ -68,6 +68,14 @@
                 </label>
             </div>
 
+            <div class="form-check">
+                <input type="checkbox" wire:model="numericSort" id="numericSort"
+                       class="form-check-input {{ $errors->has('numericSort') ? 'border-danger' : '' }}"/>
+                <label for="numericSort" class="form-check-label">
+                    Сортировать значения как число
+                </label>
+            </div>
+
             <div class="flex items-center space-x-indent-half">
                 <button type="button" class="btn btn-outline-dark" wire:click="closeData">Отмена</button>
                 <button type="submit" form="specificationDataForm" class="btn btn-primary"

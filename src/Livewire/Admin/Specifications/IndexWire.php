@@ -61,6 +61,7 @@ class IndexWire extends Component
             "type" => $this->type,
             "group_id" => $this->groupId <= 0 ? null : $this->groupId,
             "in_filter" => $this->inFilter ? now() : null,
+            "numeric_sort" => $this->numericSort ? now() : null,
         ]);
         session()->flash("specification-success", "Характеристика успешно добавлена");
         $this->closeData();

@@ -18,6 +18,7 @@ class Specification extends Model implements SpecificationInterface
         "type",
         "group_id",
         "in_filter",
+        "numeric_sort",
     ];
 
     public function group(): BelongsTo
