@@ -13,15 +13,25 @@ trait FilterView
     {
         // Записать значения.
         foreach ($specInfo as &$spec) {
-            if (! isset($spec->values)) $spec->values = [];
+            if (! isset($spec->values)) { $spec->values = []; }
+
             $specId = $spec->id;
-            if (empty($specValues[$specId])) continue;
-            $spec->values = Arr::sort($specValues[$specId]);
+            if (empty($specValues[$specId])) { continue; }
+
+            // Сортируем по строке с trim, но оставляем оригинальные значения
+            $sorted = collect($specValues[$specId])
+                ->sort(function ($a, $b) {
+                    return trim($a) <=> trim($b);
+                })
+                ->values() // переиндексировать, чтобы ключи были 0,1,2...
+                ->all();
+
+            $spec->values = $sorted;
         }
 
         // Убрать пустые.
         foreach ($specInfo as $key => $item) {
-            if (empty($item->values)) unset($specInfo[$key]);
+            if (empty($item->values)) { unset($specInfo[$key]); }
         }
     }
 
